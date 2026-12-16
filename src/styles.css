@@ -1,0 +1,17 @@
+body { margin: 0; font: 16px/1.5 system-ui; color: #152543; background: #f2f5fa }
+#app, main { min-height: 100dvh; display: grid; place-items: center }
+section { width: min(440px, 88vw) }
+h1 { line-height: 1.12; letter-spacing: -.04em; font-size: 36px }
+small { font-weight: 700; color: #3656bc; letter-spacing: .12em }
+button { font: inherit; font-weight: 600; padding: .65em 1em; border: 0; border-radius: 8px;
+  color: white; background: #294bbe; cursor: pointer; margin: 4px 0 }
+button + button { background: #116b62 }
+button:disabled { opacity: .5; cursor: default }
+main { width: 100%; background: #2547bc; color: white; view-transition-name: main-content }
+dialog { border: 0; border-radius: 14px; padding: 24px; width: min(340px, 75vw); color: inherit }
+dialog::backdrop { background: rgb(5 11 40 / 65%) }
+
+/* Keep the root static. Only the incoming page fades in. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none }
+::view-transition-new(main-content) { animation: fade 2s linear both }
+@keyframes fade { from { opacity: 0 } 70%, to { opacity: 1 } }
